@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Metadata & Performance -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A modern, accessible, responsive web page template built with best practices in HTML, CSS, and JavaScript." />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Acme — Modern</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ============ CSS: Best-Practice Starter ============ */
+    /* 1) CSS Reset (accessible, minimal) */
+    *, *::before, *::after { box-sizing: border-box; }
+    html:focus-within { scroll-behavior: smooth; }
+    html, body { height: 100%; }
+    body { margin: 0; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+    img, picture, video, canvas, svg { display: block; max-width: 100%; }
+    input, button, textarea, select { font: inherit; }
+    :root{ --radius: 16px; --shadow: 0 12px 40px rgba(0,0,0,.12); --ring: 0 0 0 4px color-mix(in oklab, var(--accent) 30%, transparent); }
+
+    /* 2) Theme tokens (light/dark) */
+    :root{
+      color-scheme: light dark;
+      --bg: #0b0f1a;             /* dark default (auto-switches w/ media) */
+      --panel: #101528;          
+      --panel-2: #121a34;
+      --text: #e9edff;
+      --muted: #b3bcdf;
+      --ink: #0b1020;            /* for light surfaces */
+      --accent: #7aa2ff;
+      --accent-2:#5de4c7;
+      --ok: #1bd27c;
+      --warn:#f6c14b;
+      --bad:#ff6b6b;
+      --border: color-mix(in oklab, white 12%, transparent);
+      --gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+      --font: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans";
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f7f8ff;
+        --panel: #ffffff;
+        --panel-2: #f3f5ff;
+        --text: #121433;
+        --muted: #566089;
+        --border: color-mix(in oklab, black 8%, transparent);
+        --shadow: 0 10px 30px rgba(26,32,66,.12);
+      }
+    }
+
+    /* 3) Base layout & utilities */
+    body{ font-family: var(--font); background:
+      radial-gradient(1200px 700px at 15% -20%, color-mix(in oklab, var(--accent) 18%, transparent), transparent 65%),
+      radial-gradient(1000px 600px at 110% 120%, color-mix(in oklab, var(--accent-2) 18%, transparent), transparent 65%),
+      var(--bg);
+      color: var(--text);
+    }
+    .container{ width: min(1120px, 100% - 32px); margin-inline: auto; }
+    .stack{ display: grid; gap: 16px; }
+    .row{ display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr); }
+    .card{ background: linear-gradient(180deg, var(--panel), var(--panel-2)); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .btn{ display:inline-flex; align-items:center; gap:10px; padding: 12px 16px; border-radius: 999px; border:1px solid var(--border); background: #ffffff10; color: var(--text); text-decoration:none; cursor:pointer; transition: transform .05s ease, box-shadow .2s ease, background .25s ease; }
+    .btn:hover{ box-shadow: var(--ring); background: #ffffff14; }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btn.primary{ background: var(--gradient); border-color: transparent; color: white; }
+
+    /* 4) Header / Nav */
+    header{ position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(1.2) blur(12px); background: color-mix(in oklab, var(--bg) 65%, transparent); border-bottom: 1px solid var(--border); }
+    .nav{ display:flex; align-items:center; justify-content:space-between; padding: 14px 0; }
+    .brand{ display:flex; align-items:center; gap: 10px; font-weight: 800; letter-spacing: .3px; }
+    .brand .logo{ width: 32px; height: 32px; border-radius: 8px; background: var(--gradient); box-shadow: 0 6px 18px color-mix(in oklab, var(--accent) 30%, transparent); }
+    .menu{ display:flex; align-items:center; gap: 14px; }
+    .menu a{ color: var(--text); text-decoration: none; padding: 8px 12px; border-radius: 10px; }
+    .menu a:hover{ background:#ffffff14; }
+    .menu-toggle{ display:none; }
+
+    /* 5) Hero */
+    .hero{ padding: clamp(36px, 7vw, 80px) 0; }
+    .hero-grid{ display:grid; gap: 24px; grid-template-columns: 1.1fr .9fr; align-items: center; }
+    .hero h1{ font-size: clamp(28px, 4vw, 48px); line-height: 1.1; margin: 0; }
+    .hero p{ font-size: clamp(16px, 2vw, 20px); color: var(--muted); margin: 10px 0 18px; }
+    .hero .art{ aspect-ratio: 4/3; border-radius: 20px; border: 1px solid var(--border); background: radial-gradient(500px 400px at 30% 20%, #ffffff0c, transparent 60%), var(--panel-2); display:grid; place-items:center; }
+
+    /* 6) Features */
+    .features{ padding: 40px 0; }
+    .feature{ padding: 20px; }
+    .feature h3{ margin: 8px 0 4px; }
+    .feature p{ color: var(--muted); }
+
+    /* 7) CTA Section */
+    .cta{ padding: 40px 20px; text-align: center; background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 12%, transparent), transparent); border:1px solid var(--border); border-radius: var(--radius); }
+
+    /* 8) Pricing */
+    .pricing{ padding: 40px 0; }
+    .plan{ padding: 22px; display:grid; gap: 10px; }
+    .price{ font-size: 34px; font-weight: 800; }
+
+    /* 9) Footer */
+    footer{ margin-top: 48px; padding: 30px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+
+    /* 10) Responsive */
+    @media (max-width: 900px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .menu{ display:none; }
+      .menu.is-open{ display:flex; flex-direction: column; align-items:flex-start; gap: 6px; padding: 10px; background: color-mix(in oklab, var(--bg) 70%, transparent); position: absolute; top: 60px; right: 16px; border:1px solid var(--border); border-radius: 12px; }
+      .menu-toggle{ display:inline-flex; }
+    }
+
+    /* 11) Micro-interactions */
+    .reveal{ opacity: 0; translate: 0 12px; transition: opacity .6s ease, translate .6s ease; }
+    .reveal.is-visible{ opacity: 1; translate: 0 0; }
+    .badge{ font-size: 12px; padding: 4px 10px; border-radius: 999px; border:1px solid var(--border); color: var(--muted); display:inline-flex; gap:8px; align-items:center; }
+    .check{ width: 18px; height: 18px; border-radius: 50%; background: var(--gradient); display:inline-block; }
+  </style>
+</head>
+<body>
+  <!-- ============ Header ============ -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="Primary">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Acme</span>
+      </div>
+      <nav>
+        <button class="btn menu-toggle" aria-controls="menu" aria-expanded="false">Menu</button>
+        <div id="menu" class="menu" role="menubar">
+          <a role="menuitem" href="#features">Features</a>
+          <a role="menuitem" href="#pricing">Pricing</a>
+          <a role="menuitem" href="#contact">Contact</a>
+          <a class="btn primary" role="menuitem" href="#cta">Get Started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ Hero ============ -->
+  <main id="content" class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="stack">
+          <span class="badge"><span class="check" aria-hidden="true"></span> Ship faster with a beautiful starter</span>
+          <h1>Build a modern site in minutes—<br/>accessible, responsive, and fast.</h1>
+          <p>Create your next project with a clean, best‑practice foundation. No frameworks needed. Works offline and looks great in both light and dark modes.</p>
+          <div class="stack" style="grid-auto-flow:column; grid-auto-columns:max-content; gap:10px;">
+            <a class="btn primary" href="#cta">Start now</a>
+            <a class="btn" href="#features">Learn more</a>
+          </div>
+        </div>
+        <div class="art card" aria-hidden="true">
+          <svg width="180" height="180" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="4" width="20" height="14" rx="3" ry="3" stroke="currentColor" opacity=".3"/>
+            <path d="M5 8h14M5 12h9M5 16h6" stroke="currentColor"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Features ============ -->
+    <section id="features" class="features stack">
+      <h2 class="reveal">Everything you need</h2>
+      <div class="row">
+        <article class="card feature reveal" style="grid-column: span 4;">
+          <h3>Responsive grid</h3>
+          <p>12‑column CSS grid utilities to compose layouts quickly without a framework.</p>
+        </article>
+        <article class="card feature reveal" style="grid-column: span 4;">
+          <h3>Accessible defaults</h3>
+          <p>Semantic HTML, keyboard‑friendly nav, high‑contrast tokens, and reduced motion friendly.</p>
+        </article>
+        <article class="card feature reveal" style="grid-column: span 4;">
+          <h3>Dark mode</h3>
+          <p>Automatic theming with <code>prefers‑color‑scheme</code> and tasteful gradients.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Pricing ============ -->
+    <section id="pricing" class="pricing stack">
+      <h2 class="reveal">Simple pricing</h2>
+      <div class="row">
+        <div class="card plan reveal" style="grid-column: span 4;">
+          <h3>Starter</h3>
+          <div class="price">Free</div>
+          <p class="muted">Great for personal projects.</p>
+          <a class="btn" href="#cta">Choose</a>
+        </div>
+        <div class="card plan reveal" style="grid-column: span 4; outline: 2px solid color-mix(in oklab, var(--accent) 40%, transparent);">
+          <h3>Pro</h3>
+          <div class="price">$12<span style="font-size:16px;font-weight:600">/mo</span></div>
+          <p class="muted">Ideal for teams getting serious.</p>
+          <a class="btn primary" href="#cta">Choose</a>
+        </div>
+        <div class="card plan reveal" style="grid-column: span 4;">
+          <h3>Business</h3>
+          <div class="price">$49<span style="font-size:16px;font-weight:600">/mo</span></div>
+          <p class="muted">Scale with confidence and support.</p>
+          <a class="btn" href="#cta">Choose</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Call to Action ============ -->
+    <section id="cta" class="cta card stack">
+      <h2>Ready to launch?</h2>
+      <p>Drop your email and we’ll send the template and docs.</p>
+      <form id="signup" class="stack" style="grid-auto-flow:column; grid-auto-columns: 1fr max-content; align-items:center; gap: 10px;">
+        <label for="email" class="sr-only">Email</label>
+        <input id="email" name="email" type="email" required placeholder="you@example.com" aria-describedby="emailHelp" style="padding: 12px 14px; border-radius: 999px; border:1px solid var(--border); background: var(--panel); color: var(--text); min-width: 220px;"/>
+        <button class="btn primary" type="submit">Send me the starter</button>
+      </form>
+      <div id="emailHelp" class="muted" style="color: var(--muted); font-size: 14px;">No spam. Unsubscribe anytime.</div>
+      <p id="status" role="status" aria-live="polite" style="margin:0"></p>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer>
+    <div class="container stack">
+      <div class="row">
+        <div style="grid-column: span 6;">© <span id="year"></span> Acme, Inc.</div>
+        <div style="grid-column: span 6; text-align:right;">
+          <a href="#content" class="btn" aria-label="Back to top">Top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ============ JS: Best-Practice Enhancements ============
+    // 1) Mobile menu toggle (accessible)
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('menu');
+    toggle?.addEventListener('click', () => {
+      const open = menu.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+
+    // 2) Reveal on scroll (reduced-motion aware)
+    const prefReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefReduced && 'IntersectionObserver' in window){
+      const io = new IntersectionObserver((entries)=>{
+        for(const e of entries){ if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); } }
+      }, { threshold: .2 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+    }
+
+    // 3) Simple form validation + fake submit
+    const form = document.getElementById('signup');
+    const email = document.getElementById('email');
+    const status = document.getElementById('status');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(!email.checkValidity()){
+        status.textContent = 'Please enter a valid email address.';
+        status.style.color = 'var(--bad)';
+        email.focus();
+        return;
+      }
+      status.textContent = 'Thanks! Check your inbox for the template.';
+      status.style.color = 'var(--ok)';
+      form.reset();
+    });
+
+    // 4) Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
